@@ -1,0 +1,68 @@
+// ============================================================
+// Newsletter Dashboard — shared type definitions
+// ============================================================
+
+/** Raw Airtable record shape (before mapping) */
+export interface AirtableRecord {
+  id: string;
+  fields: Record<string, unknown>;
+  createdTime: string;
+}
+
+/** Mapped article coming from Airtable */
+export interface Article {
+  id: string;
+  title: string;
+  summary: string;
+  sourceUrl: string;
+  companyName: string;
+  companyId: string;
+  fetchedAt: string; // ISO date string
+  status: "pending" | "approved" | "published";
+  similarity?: SimilarityResult;
+}
+
+/** Mapped company record */
+export interface Company {
+  id: string;
+  name: string;
+  articles: Article[];
+  postCount7d: number; // posts in the last 7 rolling days
+}
+
+/** Frequency badge thresholds */
+export type FrequencyLevel = "green" | "amber" | "red";
+
+/** Result of the AI similarity check */
+export interface SimilarityResult {
+  level: "none" | "low" | "medium" | "high";
+  score: number; // 0-1 cosine similarity
+  explanation: string; // one-sentence GPT-4o-mini reasoning
+  comparedTo?: string; // id of the most-similar published article
+}
+
+/** Payload sent when the reviewer publishes selected articles */
+export interface PublishPayload {
+  articleIds: string[];
+}
+
+/** Response from the n8n webhook */
+export interface PublishResponse {
+  success: boolean;
+  publishedIds: string[];
+  errors?: string[];
+}
+
+/** Sort options within a company group */
+export type SortField = "date" | "similarity";
+export type SortDirection = "asc" | "desc";
+
+/** Auth session shape */
+export interface DashboardSession {
+  user: {
+    name: string;
+    email: string;
+    image?: string;
+  };
+  expires: string;
+}
