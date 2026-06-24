@@ -330,7 +330,7 @@ export function renderNewsletter(articles: Article[]): RenderedNewsletter {
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   const displayDate = `${month}/${day}/${year}`;
-  const subject = `AZ${year} Daily Newsletter (${displayDate})`;
+  const subject = `Conference Daily Newsletter (${displayDate})`;
 
   const normalized = articles.map(normalizeArticle);
   unifySubCategories(normalized);
@@ -338,7 +338,7 @@ export function renderNewsletter(articles: Article[]): RenderedNewsletter {
   const grouped = groupByMainSub(stories);
 
   const mainCategoryOrder = ["Company", "Macro", "Event", "Other"];
-  let html = `<h1>AZ${year} Daily Newsletter (${esc(displayDate)})</h1>\n`;
+  let html = `<h1>Conference Daily Newsletter (${esc(displayDate)})</h1>\n`;
   for (const main of mainCategoryOrder) {
     if (grouped[main]) html += renderMainCategory(main, grouped[main]);
   }
