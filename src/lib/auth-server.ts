@@ -42,23 +42,24 @@ export function createServerSupabaseClient() {
 export async function getAuthSession() {
   const supabase = createServerSupabaseClient();
   const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
 
-  if (!session) return null;
+  if (error || !user) return null;
 
   // Enforce reviewer whitelist (ALLOWED_EMAIL supports a comma-separated list)
   const allowed = process.env.ALLOWED_EMAIL;
   if (allowed) {
     const allowedList = allowed
       .split(",")
-      .map((e) => e.trim().toLowerCase())
+      .map((e: string) => e.trim().toLowerCase())
       .filter(Boolean);
-    const userEmail = (session.user.email ?? "").toLowerCase();
+    const userEmail = (user.email ?? "").toLowerCase();
     if (!allowedList.includes(userEmail)) {
       return null;
     }
   }
 
-  return session;
+  return { user };
 }
